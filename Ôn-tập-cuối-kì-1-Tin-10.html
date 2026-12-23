@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn tập cuối kì 1 Tin 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--paper:light-dark(#fff,#0b2319);--soft:light-dark(#f2f6f4,#0f2a1f);--ink:light-dark(#0b0f0d,#e8f3ee);--mut:light-dark(#4d5a54,#9db7ab);--line:light-dark(#d9e3de,#1f4233);--em:light-dark(#00a86b,#2fd394);--emd:light-dark(#007a4e,#2fd394);--emk:light-dark(#fff,#04140d);--pink:light-dark(#ffd6e0,#4a2430);--pinki:light-dark(#7a1f35,#ffd6e0);--ok:light-dark(#00844f,#4ee0a2);--oks:light-dark(#dff5ea,#0e3a27);--no:light-dark(#c0283f,#ff8b9c);--nos:light-dark(#ffe3ea,#40151f);--code:light-dark(#f4f7f5,#071b13)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2.5px solid var(--em);outline-offset:2px}
+pre{overflow-x:auto}html{scroll-padding-top:150px}
+[hidden]{display:none!important}
+.w{max-width:860px;margin:0 auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+header{background:var(--em);color:var(--emk)}
+header .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:end;padding-block:28px 0}
+header h1{font-size:clamp(30px,6vw,48px);line-height:1.05;font-weight:800;margin:0;letter-spacing:-.02em}
+header p{margin:6px 0 0;font-size:16px;opacity:.92}
+header .tag{background:var(--pink);color:var(--pinki);font-weight:700;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.35;text-align:right}
+header .tag b{display:block;font-size:26px;font-weight:800}
+nav.tabs{grid-column:1/-1;display:flex;gap:6px;margin-top:22px}
+nav.tabs a{flex:1;text-align:center;text-decoration:none;color:inherit;font-weight:700;padding:13px 10px;border-radius:12px 12px 0 0;background:rgb(0 0 0/.12)}
+nav.tabs a.on{background:var(--bg);color:var(--ink)}
+@media(max-width:560px){header .w{grid-template-columns:1fr}header .tag{text-align:left;display:flex;gap:10px;align-items:baseline}header .tag b{display:inline}}
+
+.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.bar .w{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.prog{flex:1 1 220px;display:flex;gap:10px;align-items:center;font-variant-numeric:tabular-nums;font-size:14px;color:var(--mut)}
+.track{flex:1;height:10px;background:var(--soft);border-radius:9px;overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:600;min-height:40px}
+.chip.on{border-color:var(--em);background:var(--em);color:var(--emk)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 18px;font-weight:700;min-height:44px;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.em{background:var(--em);border-color:var(--em);color:var(--emk)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+h2.part{font-size:24px;font-weight:800;margin:34px 0 4px;letter-spacing:-.01em}
+.hint{color:var(--mut);font-size:15px;margin:0 0 14px}
+.q{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;background:var(--paper)}
+.q.ok{border-color:var(--ok)}.q.no{border-color:var(--no)}
+.qh{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:6px}
+.qh b{font-size:15px}
+.lb{font-size:13px;font-weight:600;color:var(--mut);background:var(--soft);border-radius:6px;padding:2px 8px}
+.stem p{margin:0 0 8px;font-weight:600;font-size:16.5px}
+pre.code,.opt .t.m{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:14.5px}
+pre.code{background:var(--code);border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:2px 0 10px;white-space:pre}
+.ch{display:grid;gap:7px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 12px;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--em)}
+.opt .k{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--soft)}
+.opt .t{padding-top:2px;overflow-wrap:anywhere}.opt .t.m{white-space:pre-wrap}
+.opt.sel{border-color:var(--ink);background:var(--soft)}.opt.sel .k{background:var(--ink);color:var(--bg)}
+.opt.r{border-color:var(--ok);background:var(--oks)}.opt.r .k{background:var(--ok);color:var(--emk)}
+.opt.w{border-color:var(--no);background:var(--nos)}.opt.w .k{background:var(--no);color:var(--emk)}
+.opt:disabled{cursor:default}
+.ex{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
+.ex b.ok{color:var(--ok)}.ex b.no{color:var(--no)}
+.intro{margin:0 0 6px;font-weight:600}
+.tf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:9px 0;border-top:1px dashed var(--line)}
+.tf .s b{margin-right:4px}
+.ds{display:flex;gap:6px}
+.ds button{width:48px;height:42px;border-radius:9px;border:1.5px solid var(--line);background:var(--paper);font-weight:800}
+.ds button.sel{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ds button.r{background:var(--oks);border-color:var(--ok);color:var(--ok)}
+.ds button.w{background:var(--nos);border-color:var(--no);color:var(--no)}
+.ds button:disabled{cursor:default}
+.tfx{grid-column:1/-1;font-size:14.5px;color:var(--mut)}
+.tfx b.ok{color:var(--ok)}.tfx b.no{color:var(--no)}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--mut)}
+.confirm{background:var(--pink);color:var(--pinki);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 0;font-weight:600}
+@media(max-width:520px){.q{padding:14px}.tf{grid-template-columns:1fr}}
+
+.start{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0;margin-top:22px;border-radius:16px;overflow:hidden;border:1.5px solid var(--line)}
+.start .a{padding:22px;background:var(--paper)}
+.start .b{padding:22px;background:var(--pink);color:var(--pinki)}
+.start h2{font-size:26px;font-weight:800;margin:0 0 8px;line-height:1.1}
+.start ul{margin:10px 0 0;padding-left:20px}
+.start .big{font-size:44px;font-weight:800;line-height:1;margin-bottom:4px}
+@media(max-width:640px){.start{grid-template-columns:1fr}}
+.tbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.tbar .w{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.timer{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:20px;font-variant-numeric:tabular-nums;font-weight:500}
+.timer.low{color:var(--no)}
+.sheet{display:flex;flex-wrap:wrap;gap:5px;width:100%;padding-top:8px}
+.sheet button{min-width:36px;height:34px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);font-size:13px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+.sheet button.d{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sheet button.r{background:var(--oks);border-color:var(--ok);color:var(--ok)}
+.sheet button.w{background:var(--nos);border-color:var(--no);color:var(--no)}
+.sheet span{font-size:12px;font-weight:700;color:var(--mut);align-self:center;margin:0 4px 0 6px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);border-radius:16px;overflow:hidden;border:1.5px solid var(--line);margin:22px 0 14px}
+.score .n{background:var(--em);color:var(--emk);padding:22px 26px;display:grid;align-content:center}
+.score .n b{font-size:64px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.score .n small{font-size:15px;font-weight:600}
+.score .p{padding:16px 20px;display:grid;gap:8px;align-content:center;font-variant-numeric:tabular-nums}
+.score .p div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+@media(max-width:520px){.score{grid-template-columns:1fr}}
+table.h{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+table.h th{font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div><h1>Ôn tập cuối kì 1<br>Tin học 10</h1><p>Inkscape (Bài 12–15) và Python (Bài 16–18), năm học 2026–2027</p></div>
+  <div class="tag"><b>59 + 9</b> câu đề cương</div>
+  <nav class="tabs"><a href="#on-tap" id="tabOn">Ôn đề cương</a><a href="#thi-thu" id="tabThi">Thi thử</a></nav>
+</div></header>
+
+<main id="on" hidden>
+  <div class="bar"><div class="w">
+    <div class="prog"><span id="onCount">0/68</span><div class="track" id="onTrack"></div><span id="onRight"></span></div>
+    <div class="chips" id="onFilter"></div>
+  </div></div>
+  <div class="w">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px">
+      <label class="chip" style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" id="onShufQ" style="width:18px;height:18px;accent-color:var(--em)"> Đảo thứ tự câu hỏi</label>
+      <label class="chip" style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" id="onShuf" style="width:18px;height:18px;accent-color:var(--em)"> Đảo thứ tự đáp án</label>
+      <button class="btn pri" id="onGrade">Chấm điểm</button>
+      <button class="btn" id="onReset">Làm lại từ đầu</button>
+      <span id="onResetC"></span>
+    </div>
+    <div id="onScore"></div>
+    <div id="onList"></div>
+  </div>
+</main>
+
+<main id="thi" hidden><div id="thiBox"></div></main>
+
+<script type="application/json" id="dc">{"MC":[{"id":"m1","s":[["t","Đồ họa điểm ảnh được tạo thành từ các ô vuông nhỏ gọi là gì?"]],"o":["Vectơ.","Điểm ảnh.","Đối tượng.","Lớp."],"a":1,"e":"Ảnh điểm ảnh (bitmap) là lưới các điểm ảnh (pixel), mỗi điểm có một màu.","b":12},{"id":"m2","s":[["t","Phần mềm nào dưới đây là phần mềm thiết kế đồ họa vectơ?"]],"o":["Adobe Photoshop.","Microsoft Paint.","Inkscape.","GIMP."],"a":2,"e":"SGK: Inkscape là phần mềm miễn phí để tạo, chỉnh sửa sản phẩm đồ hoạ vectơ. Photoshop, Paint, GIMP xử lí ảnh điểm ảnh.","b":12},{"id":"m3","s":[["t","Định dạng tệp mặc định của phần mềm Inkscape là gì?"]],"o":[".jpg",".png",".svg",".bmp"],"a":2,"e":"Inkscape lưu sản phẩm dưới dạng tệp hình vectơ có phần mở rộng .svg (SGK Bài 12).","b":12},{"id":"m4","s":[["t","Đặc điểm nào sau đây là ĐÚNG khi nói về đồ họa vectơ?"]],"o":["Hình ảnh được tạo thành từ lưới các điểm ảnh.","Dung lượng tệp thường rất lớn.","Hình ảnh bị vỡ, nhòe khi phóng to.","Hình ảnh được xác định bằng các phương trình toán học."],"a":3,"e":"Ảnh vectơ được mô tả bằng đường nét, công thức toán học nên phóng to không vỡ và tệp thường nhỏ. Các ý còn lại là đặc điểm của ảnh điểm ảnh.","b":12},{"id":"m5","s":[["t","Trong giao diện của Inkscape, khu vực chứa các công cụ vẽ cơ bản (hình chữ nhật, hình tròn, đường cong...) thường nằm ở đâu?"]],"o":["Hộp công cụ.","Thanh bảng chọn.","Thanh điều khiển.","Hộp thoại lệnh."],"a":0,"e":"Các công cụ vẽ nằm trên hộp công cụ (thường ở cạnh trái cửa sổ).","b":12},{"id":"m6","s":[["t","Tại sao khi phóng to một bức ảnh chụp từ điện thoại, ta lại thấy hiện tượng hình bị \"vỡ\" hay \"răng cưa\"?"]],"o":["Vì điện thoại chụp hình không sắc nét.","Ảnh điểm ảnh có độ phân giải cố định, phóng to sẽ làm lộ các điểm ảnh (pixel).","Vì phần mềm xem ảnh bị lỗi.","Vì ảnh chụp điện thoại là ảnh vectơ."],"a":1,"e":"Ảnh chụp là ảnh điểm ảnh, số điểm ảnh cố định; phóng to thì từng ô vuông pixel hiện rõ.","b":12},{"id":"m7","s":[["t","Trong Inkscape, thao tác nháy chuột trái vào một ô màu trên Bảng màu có tác dụng gì đối với đối tượng đang được chọn?"]],"o":["Thay đổi màu nét vẽ.","Thay đổi màu tô.","Xóa đối tượng.","Sao chép màu của đối tượng."],"a":1,"e":"Nháy chuột vào ô màu là chọn màu tô (Fill). Muốn đổi màu nét vẽ (Stroke) phải nhấn giữ Shift khi nháy (SGK Bài 12).","b":12},{"id":"m8","s":[["t","Bạn Nam cần thiết kế một Logo cho câu lạc bộ Tin học. Logo này sẽ được dùng để in nhỏ trên thẻ thành viên và in rất lớn trên phông bạt sân khấu. Nam nên chọn loại phần mềm đồ họa nào và vì sao?"]],"o":["Đồ họa điểm ảnh (như Photoshop) vì màu sắc đẹp.","Đồ họa vectơ (như Inkscape) vì có thể co giãn kích thước tùy ý mà vẫn giữ nguyên độ sắc nét.","Đồ họa điểm ảnh vì dễ chỉnh sửa từng điểm màu.","Phần mềm Paint vì đơn giản, dễ dùng."],"a":1,"e":"Logo cần in nhiều kích thước nên dùng vectơ: phóng to thu nhỏ không giảm chất lượng.","b":12},{"id":"m9","s":[["t","Để vẽ hình sao hoặc đa giác trong Inkscape, em sử dụng công cụ nào trên hộp công cụ?"]],"o":["Create Rectangles and Squares.","Create Circles, Ellipses and Arcs.","Create Stars and Polygons.","Create 3D Boxes."],"a":2,"e":"Stars and Polygons: vẽ hình sao và đa giác.","b":13},{"id":"m10","s":[["t","Công cụ dùng để nhập và định dạng văn bản trong Inkscape có biểu tượng là gì?"]],"o":["Hình cây bút chì.","Hình chữ A.","Hình cái xô đổ màu.","Hình con trỏ chuột."],"a":1,"e":"Công cụ Text có biểu tượng chữ A. Bút chì là vẽ tự do, xô là tô màu, con trỏ là chọn.","b":14},{"id":"m11","s":[["t","Để chỉnh sửa các điểm neo và đường cong của một đối tượng đường, ta sử dụng công cụ nào?"]],"o":["Select and transform objects.","Edit paths by nodes.","Tweak objects by sculpting or painting.","Zoom in or out."],"a":1,"e":"Edit paths by nodes (công cụ Node) dùng để chọn, kéo điểm neo, điểm chỉ hướng (SGK Bài 14).","b":14},{"id":"m12","s":[["t","Trong công cụ tô màu chuyển sắc (Gradient), có hai kiểu tô màu chính là:"]],"o":["Tô màu đơn sắc và tô màu đa sắc.","Tô theo đường thẳng và tô theo hình tròn.","Tô màu nóng và tô màu lạnh.","Tô màu trong suốt và tô màu đặc."],"a":1,"e":"Hai kiểu tô màu chuyển: chuyển theo đường thẳng (linear) và chuyển từ tâm ra (radial) (SGK Bài 13).","b":13},{"id":"m13","s":[["t","Khi đang vẽ hình sao (Star), nếu em thay đổi thông số \"Corners\" trên thanh điều khiển thuộc tính từ 5 xuống 3, hình vẽ sẽ thay đổi như thế nào?"]],"o":["Hình ngôi sao 5 cánh biến thành hình tam giác.","Hình ngôi sao 5 cánh biến thành hình vuông.","Hình ngôi sao 5 cánh bị bo tròn các góc.","Kích thước ngôi sao nhỏ đi 3 lần."],"a":0,"e":"Corners là số đỉnh (số cánh). Giảm từ 5 xuống 3 thì hình chỉ còn 3 đỉnh, có dạng tam giác. Bo tròn là thông số Rounded.","b":13},{"id":"m14","s":[["t","Tại sao sau khi vẽ một hình chữ nhật bằng công cụ Create Rectangles and Squares, em không thể dùng chuột kéo một góc bất kỳ để biến nó thành hình tứ giác méo mó ngay lập tức?"]],"o":["Vì phần mềm bị lỗi.","Vì em chưa chọn đúng màu tô.","Vì đối tượng đó đang giữ đặc tính hình học, cần chuyển sang dạng đường mới chỉnh sửa tự do được.","Vì hình chữ nhật không có các điểm neo."],"a":2,"e":"Hình khối giữ tính chất toán học chặt chẽ; phải dùng Path/Object to Path chuyển thành đường rồi mới sửa điểm neo tự do (SGK Bài 14).","b":14},{"id":"m15","s":[["t","Em muốn vẽ một hình đóa hoa 5 cánh mềm mại từ một hình ngôi sao 5 cánh cơ bản. Sau khi vẽ ngôi sao, em cần điều chỉnh thông số nào trên thanh điều khiển thuộc tính?"]],"o":["Tăng số lượng đỉnh (Corners) lên 10.","Điều chỉnh thông số Spoke ratio về 0.","Tăng thông số Rounded lên một giá trị dương thích hợp.","Sử dụng công cụ cắt hình."],"a":2,"e":"Rounded là độ cong tại các đỉnh: tăng Rounded thì cánh sao cong mềm như cánh hoa.","b":13},{"id":"m16","s":[["t","Bạn An muốn tạo một logo hình trái tim. An vẽ một hình tròn, sau đó chuyển sang dạng đường (Path). Để tạo phần lõm phía trên của trái tim, An cần thực hiện thao tác nào với điểm neo phía trên cùng của hình tròn?"]],"o":["Xóa nút đó đi.","Chuyển điểm neo đó từ điểm neo trơn (Smooth) sang điểm neo góc (Cusp/Corner) rồi kéo các tay nắm điều khiển để tạo góc nhọn lõm xuống.","Tô màu đỏ cho điểm neo đó.","Sao chép điểm neo đó ra làm hai."],"a":1,"e":"Điểm neo góc cho phép hai đoạn hai bên gập thành góc nhọn; kéo xuống tạo chỗ lõm của trái tim.","b":14},{"id":"m17","s":[["t","Trong Inkscape, để thực hiện các phép toán trên các đối tượng đường (như cộng, trừ, giao...), chúng ta truy cập vào bảng chọn (Menu) nào?"]],"o":["Object.","Path.","Layer.","Text."],"a":1,"e":"Các phép hợp, hiệu, giao, hiệu đối xứng, chia, cắt nằm trong bảng chọn Path (SGK Bài 13).","b":13},{"id":"m18","s":[["t","Để đặt một dòng văn bản uốn lượn theo một đường cong bất kỳ, ta sử dụng lệnh nào trong bảng chọn Text?"]],"o":["Put on Path.","Remove from Path.","Flow into Frame.","Check Spelling."],"a":0,"e":"Text/Put on Path đặt chữ theo đường; Remove from Path bỏ đặt chữ theo đường (SGK Bài 14).","b":14},{"id":"m19","s":[["t","Khi thực hiện lệnh Difference (Hiệu) giữa hai đối tượng hình học chồng lên nhau, điều gì sẽ xảy ra?"]],"o":["Đối tượng lớp dưới bị cắt bởi đối tượng lớp trên.","Đối tượng lớp trên bị cắt bởi đối tượng lớp dưới.","Cả hai đối tượng được gộp lại nhưng đổi màu.","Phần giao nhau của hai đối tượng sẽ được giữ lại, các phần còn lại bị xóa."],"a":0,"e":"SGK: phép hiệu (Difference) là phần thuộc hình lớp dưới nhưng không thuộc hình lớp trên. Còn giữ lại phần giao nhau là phép giao (Intersection).","b":13},{"id":"m20","s":[["t","Để vẽ một hình \"Mặt trăng khuyết\", em sẽ vẽ hai hình tròn chồng lên nhau (lệch nhau một chút), sau đó chọn cả hai và dùng lệnh nào?"]],"o":["Path \\ Union.","Path \\ Intersection.","Path \\ Difference.","Path \\ Exclusion."],"a":2,"e":"Lấy hình tròn dưới trừ đi hình tròn trên (Difference) sẽ còn lại hình lưỡi liềm.","b":13},{"id":"m21","s":[["t","Bạn Lan muốn thiết kế logo lớp có dòng chữ \"10A1\" chạy uốn cong theo hình tròn. Sau khi thực hiện lệnh Put on Path thành công, Lan muốn ẩn cái hình tròn đi để chỉ còn lại dòng chữ uốn cong. Lan nên làm cách nào để không làm dòng chữ bị biến dạng trở lại thẳng hàng?"]],"o":["Xóa hình tròn đi (nhấn phím Delete).","Chọn hình tròn và tô màu viền (Stroke) và màu nền (Fill) là \"No paint\" (Không màu).","Kéo hình tròn ra chỗ khác.","Chuyển dòng chữ sang layer khác."],"a":1,"e":"Chữ bám theo đường; xoá đường thì chữ trở về thẳng. Đặt Fill và Stroke là không màu thì đường vẫn còn nhưng không nhìn thấy.","b":14},{"id":"m22","s":[["t","Để xuất sản phẩm đồ họa ra định dạng ảnh điểm ảnh (bitmap) thông dụng, ta chọn lệnh nào trong bảng chọn File?"]],"o":["Save As.","Import.","Export PNG Image (hoặc Export).","Print."],"a":2,"e":"SGK Bài 15: chọn File/Export PNG Image để xuất ra ảnh điểm ảnh.","b":15},{"id":"m23","s":[["t","Trong hộp thoại Xuất hình ảnh (Export PNG Image), thẻ (tab) nào cho phép chỉ xuất ra phần hình ảnh của đối tượng đang được chọn?"]],"o":["Page.","Drawing.","Selection.","Custom."],"a":2,"e":"Selection: chỉ xuất ảnh cho các đối tượng đang được chọn (SGK Bài 15).","b":15},{"id":"m24","s":[["t","Đơn vị đo độ phân giải của hình ảnh khi xuất ra thường được ký hiệu là dpi. Nó là viết tắt của cụm từ nào?"]],"o":["Dots Per Inch.","Data Per Image.","Dots Per Image.","Depth Per Inch."],"a":0,"e":"dpi = Dots Per Inch: số điểm ảnh trên một inch.","b":15},{"id":"m25","s":[["t","Muốn thay đổi kích thước (chiều rộng, chiều cao) của hình ảnh khi xuất ra, ta điều chỉnh thông số nào trong vùng Image Size?"]],"o":["Filename.","Width / Height.","Opacity.","Blur."],"a":1,"e":"Image size gồm Width (rộng), Height (cao) và độ phân giải dpi.","b":15},{"id":"m26","s":[["t","Tại sao chúng ta cần xuất hình ảnh vectơ (SVG) sang định dạng PNG?"]],"o":["Vì định dạng PNG có dung lượng nhỏ hơn SVG rất nhiều.","Vì định dạng PNG có thể chỉnh sửa đường nét dễ dàng hơn.","Vì định dạng PNG phổ biến, dễ dàng chèn vào Word, PowerPoint hoặc đăng lên mạng xã hội mà không bị lỗi hiển thị.","Vì Inkscape bắt buộc phải làm như vậy."],"a":2,"e":"SGK: xuất ra ảnh điểm ảnh để dễ dàng sử dụng cho các mục đích khác.","b":15},{"id":"m27","s":[["t","Khi xuất ảnh, sự khác biệt chính giữa thẻ Page và thẻ Drawing là gì?"]],"o":["Page xuất toàn bộ vùng trang giấy trắng; Drawing chỉ xuất vùng bao quanh tất cả các hình vẽ.","Page chỉ xuất hình vẽ; Drawing xuất cả trang giấy.","Page dùng để xuất file PDF; Drawing dùng để xuất file ảnh.","Hai thẻ này có chức năng y hệt nhau."],"a":0,"e":"Page: khung trang giấy; Drawing: khung vừa khít mọi đối tượng đã vẽ.","b":15},{"id":"m28","s":[["t","Để hình ảnh xuất ra có nền trong suốt (không bị dính khung nền trắng hình chữ nhật), ta cần đảm bảo điều gì trước khi xuất?"]],"o":["Chọn định dạng xuất là .JPG.","Chọn định dạng xuất là .PNG.","Phải nhóm (Group) tất cả đối tượng lại.","Phải vẽ một hình chữ nhật màu trắng lót bên dưới."],"a":1,"e":"PNG hỗ trợ độ trong suốt; JPG không có kênh trong suốt nên nền luôn bị tô màu.","b":15},{"id":"m29","s":[["t","Bạn Nam đã thiết kế xong một Logo hình tròn. Tuy nhiên, trên màn hình thiết kế còn rất nhiều hình nháp nằm rải rác xung quanh. Nam muốn xuất ra một file ảnh chỉ chứa đúng cái Logo hình tròn đó để gửi cho bạn. Nam nên thực hiện thao tác nào?"]],"o":["Xóa hết các hình nháp rồi chọn thẻ Page để xuất.","Chọn Logo hình tròn đó, mở hộp thoại Export và chọn thẻ Selection rồi nhấn Export.","Dùng công cụ cắt (Clip) để cắt hình.","Chọn thẻ Drawing để xuất toàn bộ các hình đã vẽ."],"a":1,"e":"Selection chỉ xuất đối tượng đang chọn, không cần xoá hình nháp.","b":15},{"id":"m30","s":[["t","Bạn Lan muốn in tấm poster khổ lớn (A0) mà mình đã thiết kế trên Inkscape. Để đảm bảo hình ảnh khi in ra sắc nét nhất, không bị vỡ hạt hay mờ nhòe, Lan nên gửi cho nhà in định dạng file nào?"]],"o":["File ảnh .JPG chất lượng thấp.","File ảnh .PNG có độ phân giải 72 dpi.","File vectơ gốc (.SVG) hoặc xuất ra file .PDF.","Chụp ảnh màn hình máy tính rồi gửi."],"a":2,"e":"Tệp vectơ (SVG, PDF vectơ) in khổ lớn vẫn sắc nét; 72 dpi quá thấp để in.","b":15},{"id":"m31","s":[["t","Python được xếp loại là ngôn ngữ lập trình gì?"]],"o":["Hợp ngữ.","Ngôn ngữ máy.","Ngôn ngữ lập trình bậc cao.","Ngôn ngữ lập trình bậc thấp."],"a":2,"e":"Python là ngôn ngữ lập trình bậc cao, câu lệnh gần ngôn ngữ tự nhiên (SGK Bài 16).","b":16},{"id":"m32","s":[["t","Khi khởi động Python ở chế độ gõ lệnh trực tiếp, dấu nhắc lệnh mặc định có hình dạng như thế nào?"]],"o":["...",">>>","$$$","###"],"a":1,"e":"Dấu nhắc lệnh là >>>.","b":16},{"id":"m33","s":[["t","Tệp chương trình Python khi lưu lại trong máy tính thường có phần mở rộng là gì?"]],"o":[".doc",".exe",".py",".cpp"],"a":2,"e":"Tệp chương trình Python có đuôi .py (ví dụ Bai1.py). .cpp là C++.","b":16},{"id":"m34","s":[["t","Để đưa dữ liệu (văn bản, số...) ra màn hình trong Python, ta sử dụng lệnh nào sau đây?"]],"o":["input()","write()","read()","print()"],"a":3,"e":"print() đưa dữ liệu ra màn hình; input() nhập dữ liệu từ bàn phím.","b":16},{"id":"m35","s":[["t","Trong Python, để viết chú thích (những dòng chữ giúp người đọc hiểu code nhưng máy không thực hiện), ta đặt dấu gì ở đầu dòng?"]],"o":["Dấu thăng (#)","Hai dấu gạch chéo (//)","Dấu chấm phẩy (;)","Dấu ngoặc nhọn ({)"],"a":0,"e":"Chú thích một dòng trong Python bắt đầu bằng #. // là chú thích của C++ (còn trong Python // là chia nguyên).","b":16},{"id":"m36","s":[["t","Điểm khác biệt chính giữa chế độ gõ lệnh trực tiếp và chế độ soạn thảo (Script mode) là gì?"]],"o":["Chế độ gõ lệnh trực tiếp không thể thực hiện các phép toán cộng trừ.","Chế độ soạn thảo cho phép lưu lại các câu lệnh vào một tệp để chạy nhiều lần, còn chế độ trực tiếp thì thực hiện ngay lập tức và không lưu lại.","Chế độ soạn thảo chỉ dùng để vẽ đồ họa.","Chế độ trực tiếp chỉ dùng cho người chuyên nghiệp."],"a":1,"e":"Gõ trực tiếp: lệnh chạy ngay, hợp để tính nhanh, thử lệnh. Soạn thảo: viết chương trình nhiều dòng, lưu tệp .py.","b":16},{"id":"m37","s":[["t","Trong Python, 2³ được viết như thế nào?"]],"o":["2 ^ 3","2 ** 3","2 pow 3","2 * 3"],"a":1,"e":"Luỹ thừa trong Python là **. Dấu ^ không phải luỹ thừa.","b":17},{"id":"m38","s":[["t","Câu lệnh nào sau đây là SAI trong Python?"]],"o":["print(\"Xin chao\")","print(10 + 5)","print(\"Lop 10\" + \"A\")","Print(\"Hello\")"],"a":3,"e":"Python phân biệt chữ hoa, chữ thường: Print khác print nên câu lệnh báo lỗi.","b":16},{"id":"m39","s":[["t","Kết quả hiển thị trên màn hình của câu lệnh sau là bao nhiêu?"],["c","print(15 // 2)"]],"o":["7.5","7","1","15"],"a":1,"e":"// là chia lấy phần nguyên: 15 // 2 = 7. (15 / 2 = 7.5; 15 % 2 = 1.)","b":17},{"id":"m40","s":[["t","Cho đoạn lệnh sau:"],["c","a = 2\nb = 3\nprint(a + b * 2)"],["t","Kết quả hiển thị trên màn hình là gì?"]],"o":["10","8","12","7"],"a":1,"e":"Nhân trước cộng sau: 2 + 3*2 = 2 + 6 = 8.","b":17},{"id":"m41","s":[["t","Trong Python, cú pháp của lệnh gán nào sau đây là đúng?"]],"o":["<biểu thức> = <tên biến>","<tên biến> = <biểu thức>","<tên biến> : <biểu thức>","<tên biến> == <biểu thức>"],"a":1,"e":"Lệnh gán: <biến> = <biểu thức>. Dấu == là phép so sánh.","b":17},{"id":"m42","s":[["t","Tên biến nào sau đây là HỢP LỆ trong Python?"]],"o":["1_hoc_sinh","lop hoc","_diem_toan","class"],"a":2,"e":"Tên biến gồm chữ cái tiếng Anh, chữ số, dấu _, không bắt đầu bằng chữ số, không có dấu cách, không trùng từ khoá (class là từ khoá).","b":17},{"id":"m43","s":[["t","Để kiểm tra kiểu dữ liệu của một biến, ta sử dụng lệnh nào?"]],"o":["print()","input()","type()","int()"],"a":2,"e":"type(x) cho biết kiểu dữ liệu của x (SGK Bài 18).","b":18},{"id":"m44","s":[["t","Trong các lệnh gán sau, lệnh nào gán giá trị thuộc kiểu số thực (float) cho biến a?"]],"o":["a = 10","a = \"10.5\"","a = 10.5","a = 10,5"],"a":2,"e":"Số thực viết bằng dấu chấm thập phân. \"10.5\" là xâu; 10,5 tạo ra bộ hai số (10, 5).","b":18},{"id":"m45","s":[["t","Tập hợp các từ tiếng Anh đặc biệt được Python dành riêng (như if, else, while, True...) được gọi là gì?"]],"o":["Tên biến.","Từ khóa.","Hằng số.","Hàm số."],"a":1,"e":"Từ khoá là các từ đặc biệt tham gia cấu trúc ngôn ngữ, không được dùng làm tên biến (SGK Bài 17).","b":17},{"id":"m46","s":[["t","Cho đoạn chương trình sau:"],["c","x = 5\nx = 10\nprint(x)"],["t","Kết quả hiển thị ra màn hình là gì?"]],"o":["5","10","15","Báo lỗi vì biến x được khai báo 2 lần."],"a":1,"e":"Lệnh gán sau ghi đè giá trị cũ, x mang giá trị 10.","b":17},{"id":"m47","s":[["t","Tại sao tên biến ho_ten là hợp lệ, còn tên biến ho-ten lại không hợp lệ?"]],"o":["Vì Python không cho phép dùng chữ thường.","Vì dấu gạch ngang (-) được hiểu là phép trừ.","Vì tên biến phải viết liền không dấu.","Vì tên biến quá ngắn."],"a":1,"e":"ho-ten bị hiểu là ho trừ ten. Tên biến chỉ được dùng dấu gạch dưới _.","b":17},{"id":"m48","s":[["t","Phép gán x = x + 1 có ý nghĩa gì?"]],"o":["Đây là một phương trình toán học vô nghiệm.","Kiểm tra xem x có bằng x + 1 hay không.","Tăng giá trị của biến x lên 1 đơn vị và lưu kết quả mới vào chính biến x.","Tạo ra một biến mới tên là \"x+1\"."],"a":2,"e":"Tính vế phải trước (x + 1) rồi gán lại cho x.","b":17},{"id":"m49","s":[["t","Cho đoạn chương trình sau:"],["c","a = \"5\"\nb = 2\nc = a * b\nprint(c)"],["t","Kết quả in ra màn hình của biến c là gì?"]],"o":["10","7","52","55"],"a":3,"e":"a là xâu \"5\"; xâu nhân với số nguyên là lặp xâu: \"5\" * 2 = \"55\", print in ra 55.","b":17},{"id":"m50","s":[["t","Bạn Nam muốn viết chương trình tính diện tích hình chữ nhật. Đoạn code nào sau đây là đúng và tối ưu nhất?"]],"o":["dai = 10\nrong = 5\nS = dai x rong\nprint(S)","10 = dai\n5 = rong\nS = dai * rong\nprint(S)","dai = 10\nrong = 5\nS = dai * rong\nprint(S)","chieu_dai = 10\nchieu_rong = 5\nDien_tich = chieu_dai * chieu_rong"],"a":2,"e":"Phép nhân đúng trong Python là *, tên biến phải nằm bên trái dấu =, và cần lệnh print(S) để hiển thị kết quả ra màn hình.","b":17},{"id":"m51","s":[["t","Lệnh nào dùng để nhận dữ liệu từ bàn phím do người dùng nhập vào?"]],"o":["enter()","input()","get()","scan()"],"a":1,"e":"input() nhập dữ liệu từ bàn phím (SGK Bài 18).","b":18},{"id":"m52","s":[["t","Giá trị trả về của hàm input() mặc định luôn thuộc kiểu dữ liệu nào?"]],"o":["Số nguyên (int).","Số thực (float).","Xâu kí tự (str).","Logic (bool)."],"a":2,"e":"SGK: dữ liệu nhập bằng input() luôn là xâu kí tự.","b":18},{"id":"m53","s":[["t","Để chuyển đổi một xâu kí tự chứa số (ví dụ: \"10\") thành số nguyên để tính toán, ta dùng hàm nào?"]],"o":["int()","float()","str()","chr()"],"a":0,"e":"int() chuyển sang số nguyên; float() sang số thực; str() sang xâu.","b":18},{"id":"m54","s":[["t","Trong câu lệnh print(), các đối tượng cần in được phân cách nhau bởi dấu gì?"]],"o":["Dấu chấm phẩy (;)","Dấu chấm (.)","Dấu phẩy (,)","Dấu hai chấm (:)"],"a":2,"e":"Ví dụ print(\"Tổng:\", a + b).","b":16},{"id":"m55","s":[["t","Cho đoạn lệnh sau:"],["c","print(\"Hà\", \"Nội\", sep=\"-\")"],["t","Kết quả hiển thị trên màn hình là gì?"]],"o":["Hà Nội","Hà-Nội","HàNội","\"Hà\"-\"Nội\""],"a":1,"e":"sep là kí tự ngăn cách giữa các giá trị in ra (mặc định là dấu cách).","b":16},{"id":"m56","s":[["t","Khi thực hiện lệnh a = input(\"Nhập số a: \") và người dùng gõ số 5 rồi nhấn Enter. Kiểu dữ liệu của biến a lúc này là gì?"]],"o":["Số nguyên (Integer).","Số thực (Float).","Xâu kí tự (String).","Không xác định."],"a":2,"e":"input() luôn trả về xâu: a = \"5\".","b":18},{"id":"m57","s":[["t","Câu lệnh nào sau đây dùng để nhập một số thực x từ bàn phím?"]],"o":["x = input()","x = int(input())","x = float(input())","input(x) = float"],"a":2,"e":"Bọc float() ngoài input() để chuyển xâu nhập vào thành số thực.","b":18},{"id":"m58","s":[["t","Cho đoạn chương trình sau:"],["c","a = input()\nb = input()\nprint(a + b)"],["t","Nếu người dùng nhập 1 cho a và 2 cho b, kết quả in ra màn hình là gì?"]],"o":["3","12","1 + 2","Báo lỗi."],"a":1,"e":"a = \"1\", b = \"2\" là xâu; phép + với xâu là nối xâu: \"12\".","b":18},{"id":"m59","s":[["t","Bạn Nam muốn viết chương trình tính diện tích hình vuông với cạnh a được nhập từ bàn phím. Đoạn code nào sau đây là ĐÚNG?"]],"o":["a = input(\"Nhập cạnh: \")\nprint(\"Diện tích:\", a * a)","a = int(input(\"Nhập cạnh: \"))\nprint(\"Diện tích:\", a * a)","a = input(\"Nhập cạnh: \")\nprint(\"Diện tích:\", int(a * a))","print(\"Diện tích:\", input() * input())"],"a":1,"e":"Phải chuyển a sang kiểu số bằng int() trước khi nhân. Các phương án còn lại đều nhân trực tiếp hai xâu với nhau nên gây lỗi.","b":18}],"TF":[{"id":"t1","intro":"Khi so sánh đặc điểm giữa ảnh điểm ảnh và ảnh vectơ, ta nhận thấy những sự khác biệt rõ rệt về khả năng thay đổi kích thước và dung lượng.","it":[["Khi phóng to ảnh điểm ảnh quá mức, hình ảnh sẽ bị hiện tượng \"vỡ hạt\" hay răng cưa.","Đ","Phóng to làm lộ các ô pixel."],["Ảnh vectơ đảm bảo độ sắc nét và chất lượng hình ảnh không thay đổi dù phóng to hay thu nhỏ tùy ý.","Đ","Ảnh vectơ được tính lại từ công thức toán học khi đổi kích thước."],["Dung lượng tệp ảnh vectơ thường nặng hơn rất nhiều so với ảnh điểm ảnh cùng một nội dung hiển thị đơn giản.","S","Ngược lại: với nội dung đơn giản, tệp vectơ thường nhẹ hơn nhiều."],["Ảnh điểm ảnh phù hợp để lưu trữ các hình ảnh có màu sắc phức tạp, chuyển màu mềm mại như ảnh phong cảnh, chân dung.","Đ","Ảnh chụp, ảnh nhiều màu chi tiết hợp với điểm ảnh."]],"b":12},{"id":"t2","intro":"Để chỉnh sửa hình dáng của một đối tượng hình học cơ bản (như hình chữ nhật, hình tròn) thành hình dạng tự do bất kỳ, ta cần hiểu về khái niệm \"Đối tượng\" và \"Đường\" (Path).","it":[["Các hình khối cơ bản khi mới vẽ ra được gọi là đối tượng (Object), chúng có các tay nắm điều khiển đặc thù.","Đ","Hình chữ nhật, hình tròn giữ thuộc tính hình học riêng."],["Có thể kéo tự do từng điểm neo ngay lập tức mà không cần chuyển sang Path.","S","Cần dùng Path > Object to Path trước."],["Sau khi chuyển sang Path, ta dùng công cụ Edit paths by nodes để chỉnh sửa điểm neo.","Đ","Công cụ Node dùng để chỉnh sửa điểm neo và tay nắm."],["Chuyển sang Path sẽ làm mất hoàn toàn màu tô hiện tại của hình.","S","Màu tô và nét vẽ vẫn được giữ lại."]],"b":14},{"id":"t3","intro":"Trong Inkscape, bảng chọn Path cung cấp các phép toán xử lí hình khối chồng lên nhau.","it":[["Phép Union hợp hai đối tượng thành một đường duy nhất.","Đ","Gộp vùng phủ của các đối tượng."],["Phép Difference giữ lại phần giao nhau của hai hình.","S","Phần giao nhau là Intersection; Difference là trừ lớp trên khỏi lớp dưới."],["Phép Intersection lấy phần chung của các đối tượng được chọn.","Đ","Đúng theo SGK Bài 13."],["Phép toán Path chỉ áp dụng được cho văn bản.","S","Áp dụng cho hình khối và đường đã chuyển đổi."]],"b":13},{"id":"t4","intro":"Khi xuất sản phẩm từ Inkscape bằng Export PNG Image.","it":[["Định dạng PNG hỗ trợ nền trong suốt.","Đ","Phù hợp chèn lên nền khác hoặc thiết kế."],["Thẻ Selection chỉ xuất các đối tượng đang được chọn.","Đ","Không cần xóa các hình nháp xung quanh."],["Thẻ Page luôn chỉ xuất đúng phần hình vẽ nhỏ nhất.","S","Page xuất theo khung trang giấy."],["Tăng dpi làm tăng số điểm ảnh trên mỗi inch.","Đ","dpi = Dots Per Inch."]],"b":15},{"id":"t5","intro":"Về chế độ làm việc và cú pháp cơ bản trong Python.","it":[["Python phân biệt chữ hoa và chữ thường.","Đ","Print khác print và gây lỗi NameError."],["Chú thích một dòng trong Python bắt đầu bằng //.","S","Chú thích một dòng dùng #."],["Tệp chương trình Python thường có phần mở rộng .py.","Đ","Đúng chuẩn tệp mã nguồn Python."],["Chế độ gõ lệnh trực tiếp phù hợp để lưu dự án lớn nhiều tệp.","S","Chế độ soạn thảo (Script mode) mới dùng để lưu và chạy lại."]],"b":16},{"id":"t6","intro":"Về biến, từ khóa và phép toán số học trong Python.","it":[["Tên biến không được bắt đầu bằng chữ số.","Đ","Ví dụ 1_hoc_sinh không hợp lệ."],["Từ khóa như class hoặc if có thể dùng làm tên biến.","S","Từ khóa dành riêng cho cú pháp ngôn ngữ."],["Phép chia // trả về phần nguyên của phép chia.","Đ","Ví dụ 15 // 2 bằng 7."],["Phép toán ** dùng để tính lũy thừa.","Đ","Ví dụ 2 ** 3 bằng 8."]],"b":17},{"id":"t7","intro":"Về kiểu dữ liệu và nhập xuất trong Python.","it":[["Hàm input() luôn trả về giá trị kiểu xâu kí tự (str).","Đ","Cần ép kiểu int() hoặc float() nếu muốn tính toán."],["Phép cộng hai xâu \"1\" và \"2\" cho kết quả là 3.","S","Kết quả nối xâu là \"12\"."],["Hàm type() dùng để kiểm tra kiểu dữ liệu.","Đ","Ví dụ type(3.5) trả về float."],["Hàm float(\"10.5\") chuyển xâu thành số nguyên.","S","Chuyển thành số thực (float)."]],"b":18},{"id":"t8","intro":"Về văn bản và đường dẫn trong Inkscape.","it":[["Công cụ Text dùng để tạo và chỉnh sửa chữ.","Đ","Biểu tượng chữ A trên hộp công cụ."],["Text > Put on Path giúp chữ bám theo đường.","Đ","Đúng theo SGK Bài 14."],["Xóa đường dẫn sau khi Put on Path sẽ giữ nguyên độ cong của chữ.","S","Chữ sẽ quay về trạng thái thẳng ban đầu."],["Đặt Fill và Stroke thành không màu giúp ẩn đường dẫn mà vẫn giữ độ cong.","Đ","Đường vẫn tồn tại nên chữ giữ được dáng cong."]],"b":14},{"id":"t9","intro":"Về tô màu và định dạng đồ họa.","it":[["Gradient tuyến tính chuyển màu theo đường thẳng.","Đ","Linear gradient chuyển theo hướng thẳng."],["Tệp .svg thích hợp để in poster lớn không vỡ nét.","Đ","Đồ họa vectơ giữ độ sắc nét ở mọi kích thước."],["Ảnh chụp điện thoại là đồ họa vectơ.","S","Ảnh chụp là ảnh điểm ảnh (bitmap)."],["Nháy chuột trái vào ô màu mặc định đổi màu nét vẽ.","S","Nháy chuột trái đổi màu tô; giữ Shift mới đổi màu nét vẽ."]],"b":13}]}</script>
+
+<script>
+(()=>{
+const DC = JSON.parse(document.getElementById('dc').textContent);
+const ALL = [
+  ...DC.MC.map(q=>({...q, kind:'MC'})),
+  ...DC.TF.map(q=>({...q, kind:'TF'}))
+];
+const STORE_ON = 'tin10_on_v2';
+const STORE_HIST = 'tin10_thi_hist_v2';
+const EXAM_SEC = 45 * 60;
+const EXAM_MC_COUNT = 16;
+const EXAM_TF_COUNT = 4;
+
+let state = loadOn();
+let filter = 'all';
+let shuf = false;
+let shufQ = false;
+let optMap = new Map();
+let qOrder = { MC: DC.MC.map(q=>q.id), TF: DC.TF.map(q=>q.id) };
+let exam = null;
+let timerId = null;
+
+function loadOn(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(STORE_ON) || '{}');
+    return { mc: raw.mc || {}, tf: raw.tf || {}, graded: Boolean(raw.graded) };
+  }catch{ return { mc:{}, tf:{}, graded:false }; }
+}
+function saveOn(){ localStorage.setItem(STORE_ON, JSON.stringify(state)); }
+function loadHist(){
+  try{ return JSON.parse(localStorage.getItem(STORE_HIST) || '[]'); }catch{ return []; }
+}
+function saveHist(h){ localStorage.setItem(STORE_HIST, JSON.stringify(h.slice(0, 15))); }
+
+function shuffleCopy(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function pickCount(arr, count){
+  const out = [];
+  while(out.length < count){
+    const pool = shuffleCopy(arr);
+    for(const item of pool){
+      if(out.length < count) out.push({...item, _slot: out.length});
+    }
+  }
+  return out;
+}
+
+function getOptOrder(q){
+  if(!shuf) return q.o.map((_,i)=>i);
+  if(optMap.has(q.id)) return optMap.get(q.id);
+  const arr = shuffleCopy(q.o.map((_,i)=>i));
+  optMap.set(q.id, arr);
+  return arr;
+}
+
+function rebuildQOrder(){
+  if(shufQ){
+    qOrder = {
+      MC: shuffleCopy(DC.MC.map(q=>q.id)),
+      TF: shuffleCopy(DC.TF.map(q=>q.id))
+    };
+  }else{
+    qOrder = {
+      MC: DC.MC.map(q=>q.id),
+      TF: DC.TF.map(q=>q.id)
+    };
+  }
+}
+
+function evalTF(q, ansObj){
+  if(!ansObj) return null;
+  let total = q.it.length, done = 0, right = 0;
+  q.it.forEach((item, idx)=>{
+    if(ansObj[idx]){
+      done++;
+      if(ansObj[idx] === item[1]) right++;
+    }
+  });
+  if(done === 0) return null;
+  return { done, total, right, allRight: done === total && right === total };
+}
+
+function calcScale10(mcRight, mcTotal, tfList, ansTf){
+  const mcPerQ = 7.2 / mcTotal;
+  const tfPerQ = 2.8 / tfList.length;
+  const tfWeights = [0, 0.14, 0.36, 0.64, 1];
+  let tfScore = 0;
+  tfList.forEach(q=>{
+    const key = q._key || q.id;
+    let c = 0;
+    q.it.forEach((it, idx)=>{ if((ansTf[key]||{})[idx] === it[1]) c++; });
+    tfScore += tfPerQ * (tfWeights[c] || 0);
+  });
+  const raw = mcRight * mcPerQ + tfScore;
+  return {
+    total: +Math.min(10, raw).toFixed(2),
+    mcScore: +(mcRight * mcPerQ).toFixed(2),
+    tfScore: +tfScore.toFixed(2)
+  };
+}
+
+function renderStem(stem){
+  return '<div class="stem">' + stem.map(([t,v])=>
+    t === 'c' ? `<pre class="code">${esc(v)}</pre>` : `<p>${esc(v)}</p>`
+  ).join('') + '</div>';
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function renderRoute(){
+  const hash = location.hash === '#thi-thu' ? 'thi' : 'on';
+  document.getElementById('tabOn').classList.toggle('on', hash==='on');
+  document.getElementById('tabThi').classList.toggle('on', hash==='thi');
+  document.getElementById('on').hidden = hash !== 'on';
+  document.getElementById('thi').hidden = hash !== 'thi';
+  if(hash === 'on') renderOn();
+  else renderThi();
+}
+
+function renderOn(){
+  const filters = [
+    ['all','Tất cả'],
+    ['MC','Trắc nghiệm'],
+    ['TF','Đúng / Sai'],
+    ['todo','Chưa làm'],
+    ['wrong','Làm sai']
+  ];
+  document.getElementById('onFilter').innerHTML = filters.map(([k,l])=>
+    `<button class="chip ${filter===k?'on':''}" data-f="${k}">${l}</button>`
+  ).join('');
+  document.querySelectorAll('#onFilter .chip').forEach(b=>{
+    b.onclick = ()=>{ filter = b.dataset.f; renderOn(); };
+  });
+
+  let okCount = 0, doneCount = 0;
+  ALL.forEach(q=>{
+    if(q.kind === 'MC'){
+      const v = state.mc[q.id];
+      if(v !== undefined){ doneCount++; if(v === q.a) okCount++; }
+    }else{
+      const ev = evalTF(q, state.tf[q.id]);
+      if(ev){ doneCount++; if(ev.allRight) okCount++; }
+    }
+  });
+  document.getElementById('onCount').textContent = `${doneCount}/${ALL.length}`;
+  document.getElementById('onRight').textContent = state.graded ? `${okCount} đạt` : 'Chưa chấm';
+  const okPct = state.graded ? (okCount / ALL.length) * 100 : 0;
+  const noPct = state.graded ? ((doneCount - okCount) / ALL.length) * 100 : 0;
+  const donePct = state.graded ? 0 : (doneCount / ALL.length) * 100;
+  document.getElementById('onTrack').innerHTML =
+    `<i style="width:${okPct}%;background:var(--ok)"></i><i style="width:${noPct}%;background:var(--no)"></i><i style="width:${donePct}%;background:var(--ink)"></i>`;
+
+  const scoreBox = document.getElementById('onScore');
+  if(state.graded){
+    const sc = calcScale10(okCount, DC.MC.length, DC.TF, state.tf);
+    scoreBox.innerHTML = `<div class="score">
+      <div class="n"><b>${sc.total}</b><small>Thang 10</small></div>
+      <div class="p">
+        <div><span>Trắc nghiệm đúng</span><b>${okCount}/${DC.MC.length} (${sc.mcScore}đ)</b></div>
+        <div><span>Điểm Đúng / Sai</span><b>${sc.tfScore}/2.80đ</b></div>
+        <div><span>Đã làm</span><b>${doneCount}/${ALL.length} câu</b></div>
+      </div>
+    </div>`;
+  }else{
+    scoreBox.innerHTML = '';
+  }
+
+  const mcMap = new Map(DC.MC.map(q=>[q.id, {...q, kind:'MC'}]));
+  const tfMap = new Map(DC.TF.map(q=>[q.id, {...q, kind:'TF'}]));
+  const orderedMC = qOrder.MC.map(id=>mcMap.get(id)).filter(Boolean);
+  const orderedTF = qOrder.TF.map(id=>tfMap.get(id)).filter(Boolean);
+
+  const passFilter = q=>{
+    if(filter === 'MC') return q.kind === 'MC';
+    if(filter === 'TF') return q.kind === 'TF';
+    if(filter === 'todo'){
+      return q.kind === 'MC' ? state.mc[q.id] === undefined : !evalTF(q, state.tf[q.id]);
+    }
+    if(filter === 'wrong'){
+      if(!state.graded) return false;
+      if(q.kind === 'MC') return state.mc[q.id] !== undefined && state.mc[q.id] !== q.a;
+      const ev = evalTF(q, state.tf[q.id]);
+      return ev && !ev.allRight;
+    }
+    return true;
+  };
+
+  const mcList = orderedMC.filter(passFilter);
+  const tfList = orderedTF.filter(passFilter);
+
+  const box = document.getElementById('onList');
+  if(!mcList.length && !tfList.length){
+    box.innerHTML = `<div class="empty">${filter==='wrong' && !state.graded ? 'Hãy bấm <b>Chấm điểm</b> trước để lọc các câu làm sai.' : 'Không có câu hỏi nào thuộc bộ lọc này.'}</div>`;
+    return;
+  }
+
+  let html = '';
+  if(mcList.length){
+    html += `<h2 class="part">Phần I. Trắc nghiệm nhiều lựa chọn (${mcList.length})</h2><p class="hint">${state.graded ? 'Đã chấm điểm — xem đáp án và giải thích bên dưới.' : 'Chọn đáp án tự do, bấm Chấm điểm ở trên để xem kết quả.'}</p>`;
+    html += mcList.map((q, idx)=>renderOnMC(q, idx+1)).join('');
+  }
+  if(tfList.length){
+    html += `<h2 class="part">Phần II. Trắc nghiệm Đúng / Sai (${tfList.length})</h2><p class="hint">${state.graded ? 'Đã chấm từng ý.' : 'Chọn Đ/S cho từng ý rồi bấm Chấm điểm.'}</p>`;
+    html += tfList.map((q, idx)=>renderOnTF(q, idx+1)).join('');
+  }
+  box.innerHTML = html;
+
+  // Chọn đáp án (không chấm ngay)
+  box.querySelectorAll('.q[data-kind="MC"]').forEach(qEl=>{
+    if(state.graded) return;
+    const qid = qEl.dataset.id;
+    qEl.querySelectorAll('.opt').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        state.mc[qid] = Number(btn.dataset.orig);
+        saveOn();
+        renderOn();
+      });
+    });
+  });
+
+  box.querySelectorAll('.q[data-kind="TF"]').forEach(qEl=>{
+    if(state.graded) return;
+    const qid = qEl.dataset.id;
+    qEl.querySelectorAll('.ds').forEach(dsEl=>{
+      const idx = Number(dsEl.dataset.idx);
+      dsEl.querySelectorAll('button').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          if(!state.tf[qid]) state.tf[qid] = {};
+          state.tf[qid][idx] = btn.dataset.val;
+          saveOn();
+          renderOn();
+        });
+      });
+    });
+  });
+}
+
+function renderOnMC(q, displayNum){
+  const ans = state.mc[q.id];
+  const answered = ans !== undefined;
+  const graded = state.graded;
+  const isRight = answered && ans === q.a;
+  const order = getOptOrder(q);
+  const letters = ['A','B','C','D'];
+  const optsHtml = order.map((origIdx, pos)=>{
+    let cls = 'opt';
+    if(!graded){
+      if(ans === origIdx) cls += ' sel';
+    }else{
+      if(origIdx === q.a) cls += ' r';
+      else if(origIdx === ans) cls += ' w';
+    }
+    const isCode = q.o[origIdx].includes('\n');
+    return `<button class="${cls}" data-orig="${origIdx}" ${graded?'disabled':''}>
+      <span class="k">${letters[pos]}</span>
+      <span class="t ${isCode?'m':''}">${esc(q.o[origIdx])}</span>
+    </button>`;
+  }).join('');
+
+  const exHtml = graded ? `<div class="ex"><b class="${isRight?'ok':'no'}">${!answered?'Chưa trả lời':(isRight?'Chính xác':'Chưa đúng')}</b> — ${esc(q.e)}</div>` : '';
+  return `<article class="q ${graded && answered?(isRight?'ok':'no'):''}" data-kind="MC" data-id="${q.id}">
+    <div class="qh"><b>Câu ${displayNum}</b><span class="lb">Bài ${q.b}</span></div>
+    ${renderStem(q.s)}
+    <div class="ch">${optsHtml}</div>
+    ${exHtml}
+  </article>`;
+}
+
+function renderOnTF(q, displayNum){
+  const ansMap = state.tf[q.id] || {};
+  const ev = evalTF(q, ansMap);
+  const graded = state.graded;
+  const itemsHtml = q.it.map((item, idx)=>{
+    const [stmt, rightVal, exp] = item;
+    const picked = ansMap[idx];
+    const dsBtns = ['Đ','S'].map(v=>{
+      let cls = '';
+      if(!graded){
+        if(picked === v) cls = 'sel';
+      }else{
+        if(v === rightVal) cls = 'r';
+        else if(v === picked) cls = 'w';
+      }
+      return `<button class="${cls}" data-val="${v}" ${graded?'disabled':''}>${v}</button>`;
+    }).join('');
+    const tfx = graded ? `<div class="tfx"><b class="${picked===rightVal?'ok':'no'}">${!picked?'Chưa trả lời':(picked===rightVal?'Đúng':'Sai')}</b> (Đáp án: ${rightVal}) — ${esc(exp)}</div>` : '';
+    return `<div class="tf">
+      <div class="s"><b>${String.fromCharCode(97+idx)})</b>${esc(stmt)}</div>
+      <div class="ds" data-idx="${idx}">${dsBtns}</div>
+      ${tfx}
+    </div>`;
+  }).join('');
+
+  const qCls = graded && ev ? (ev.allRight ? 'ok' : 'no') : '';
+  return `<article class="q ${qCls}" data-kind="TF" data-id="${q.id}">
+    <div class="qh"><b>Câu ${displayNum}</b><span class="lb">Bài ${q.b}</span></div>
+    <p class="intro">${esc(q.intro)}</p>
+    ${itemsHtml}
+  </article>`;
+}
+
+document.getElementById('onGrade').addEventListener('click', ()=>{
+  state.graded = true;
+  saveOn();
+  renderOn();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+document.getElementById('onShufQ').addEventListener('change', e=>{
+  shufQ = e.target.checked;
+  rebuildQOrder();
+  renderOn();
+});
+document.getElementById('onShuf').addEventListener('change', e=>{
+  shuf = e.target.checked;
+  optMap.clear();
+  renderOn();
+});
+document.getElementById('onReset').addEventListener('click', ()=>{
+  document.getElementById('onResetC').innerHTML = `<span class="confirm">Xóa toàn bộ bài làm ôn tập? <button class="btn pri" id="doReset">Xác nhận</button> <button class="btn" id="cancelReset">Hủy</button></span>`;
+  document.getElementById('doReset').onclick = ()=>{
+    state = { mc:{}, tf:{}, graded:false };
+    saveOn();
+    if(shufQ) rebuildQOrder();
+    if(shuf) optMap.clear();
+    document.getElementById('onResetC').innerHTML = '';
+    renderOn();
+  };
+  document.getElementById('cancelReset').onclick = ()=>{
+    document.getElementById('onResetC').innerHTML = '';
+  };
+});
+
+// Exam mode (20 câu, thang điểm 10, chỉ chấm sau khi nộp)
+function startExam(){
+  const mcPick = pickCount(DC.MC, EXAM_MC_COUNT).map((q,i)=>({...q, _key: `${q.id}_${i}`}));
+  const tfPick = pickCount(DC.TF, EXAM_TF_COUNT).map((q,i)=>({...q, _key: `${q.id}_${i}`}));
+  exam = {
+    startedAt: Date.now(),
+    secLeft: EXAM_SEC,
+    submitted: false,
+    mc: mcPick,
+    tf: tfPick,
+    ansMc: {},
+    ansTf: {}
+  };
+  clearInterval(timerId);
+  timerId = setInterval(()=>{
+    if(!exam || exam.submitted) return;
+    exam.secLeft--;
+    if(exam.secLeft <= 0){
+      exam.secLeft = 0;
+      submitExam();
+    }else if(location.hash === '#thi-thu'){
+      updateTimerDom();
+    }
+  }, 1000);
+  renderThi();
+}
+
+function fmtTime(s){
+  const m = Math.floor(s/60), r = s%60;
+  return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+}
+function updateTimerDom(){
+  const el = document.getElementById('thiTimer');
+  if(!el || !exam) return;
+  el.textContent = fmtTime(exam.secLeft);
+  el.classList.toggle('low', exam.secLeft <= 300);
+}
+
+function submitExam(){
+  if(!exam || exam.submitted) return;
+  exam.submitted = true;
+  clearInterval(timerId);
+
+  const mcRight = exam.mc.filter(q=>exam.ansMc[q._key] === q.a).length;
+  const sc = calcScale10(mcRight, exam.mc.length, exam.tf, exam.ansTf);
+  const hist = loadHist();
+  hist.unshift({
+    date: new Date().toLocaleString('vi-VN'),
+    score: sc.total,
+    mc: `${mcRight}/${exam.mc.length}`,
+    tf: `${sc.tfScore.toFixed(2)}/2.80`
+  });
+  saveHist(hist);
+  renderThi();
+}
+
+function renderThi(){
+  const box = document.getElementById('thiBox');
+  if(!exam){
+    const hist = loadHist();
+    const rows = hist.length
+      ? `<table class="h"><thead><tr><th>Thời gian</th><th>Điểm</th><th>Trắc nghiệm</th><th>Đúng/Sai</th></tr></thead><tbody>` +
+        hist.map(h=>`<tr><td>${esc(h.date)}</td><td><b>${h.score}</b></td><td>${h.mc}</td><td>${h.tf}</td></tr>`).join('') +
+        '</tbody></table>'
+      : '<p class="hint">Chưa có lần thi thử nào.</p>';
+
+    box.innerHTML = `<div class="w">
+      <div class="start">
+        <div class="a">
+          <h2>Đề thi thử cuối kì 1</h2>
+          <p class="hint">20 câu: 16 câu trắc nghiệm nhiều lựa chọn + 4 câu Đúng/Sai. Chấm thang điểm 10 sau khi nộp.</p>
+          <ul><li>Thời gian: 45 phút</li><li>Đổi đáp án tự do trước khi nộp</li><li>Tự động lưu lịch sử điểm</li></ul>
+          <div style="margin-top:18px"><button class="btn em" id="btnStart">Bắt đầu làm bài</button></div>
+        </div>
+        <div class="b"><div class="big">20 câu</div><div>Thang điểm 10 • 45:00</div></div>
+      </div>
+      <h2 class="part">Lịch sử làm bài</h2>${rows}
+    </div>`;
+    document.getElementById('btnStart').onclick = startExam;
+    return;
+  }
+
+  const allQ = [
+    ...exam.mc.map((q,i)=>({...q, kind:'MC', num:i+1})),
+    ...exam.tf.map((q,i)=>({...q, kind:'TF', num:exam.mc.length+i+1}))
+  ];
+  const sheetHtml = allQ.map(q=>{
+    let cls = '';
+    if(!exam.submitted){
+      const done = q.kind==='MC' ? exam.ansMc[q._key]!==undefined : Object.keys(exam.ansTf[q._key]||{}).length===q.it.length;
+      if(done) cls = 'd';
+    }else{
+      if(q.kind==='MC') cls = exam.ansMc[q._key]===q.a ? 'r' : 'w';
+      else{
+        const allOk = q.it.every((it,i)=>(exam.ansTf[q._key]||{})[i]===it[1]);
+        cls = allOk ? 'r' : 'w';
+      }
+    }
+    return `<button class="${cls}" data-go="${q._key}">${q.num}</button>`;
+  }).join('');
+
+  let scoreHtml = '';
+  if(exam.submitted){
+    const mcRight = exam.mc.filter(q=>exam.ansMc[q._key]===q.a).length;
+    const sc = calcScale10(mcRight, exam.mc.length, exam.tf, exam.ansTf);
+    scoreHtml = `<div class="score">
+      <div class="n"><b>${sc.total}</b><small>Thang 10</small></div>
+      <div class="p">
+        <div><span>Trắc nghiệm đúng</span><b>${mcRight}/${exam.mc.length} (${sc.mcScore}đ)</b></div>
+        <div><span>Điểm Đúng / Sai</span><b>${sc.tfScore.toFixed(2)}/2.80đ</b></div>
+        <div><span>Trạng thái</span><b>Đã nộp bài</b></div>
+      </div>
+    </div>`;
+  }
+
+  const mcHtml = exam.mc.map((q,i)=>{
+    const sel = exam.ansMc[q._key];
+    const letters = ['A','B','C','D'];
+    const opts = q.o.map((t,idx)=>{
+      let cls = 'opt';
+      if(!exam.submitted && sel===idx) cls += ' sel';
+      if(exam.submitted){
+        if(idx===q.a) cls += ' r';
+        else if(idx===sel) cls += ' w';
+      }
+      return `<button class="${cls}" data-qid="${q._key}" data-idx="${idx}" ${exam.submitted?'disabled':''}><span class="k">${letters[idx]}</span><span class="t ${t.includes('\n')?'m':''}">${esc(t)}</span></button>`;
+    }).join('');
+    let ex = '';
+    if(exam.submitted){
+      const status = sel === undefined ? ['no','Chưa trả lời'] : (sel === q.a ? ['ok','Chính xác'] : ['no','Chưa đúng']);
+      ex = `<div class="ex"><b class="${status[0]}">${status[1]}</b> (Đáp án: ${letters[q.a]}) — ${esc(q.e)}</div>`;
+    }
+    return `<article class="q" id="q_${q._key}"><div class="qh"><b>Câu ${i+1}</b><span class="lb">Bài ${q.b}</span></div>${renderStem(q.s)}<div class="ch">${opts}</div>${ex}</article>`;
+  }).join('');
+
+  const tfHtml = exam.tf.map((q,i)=>{
+    const map = exam.ansTf[q._key] || {};
+    const items = q.it.map((it,idx)=>{
+      const [stmt, rightVal, exp] = it;
+      const picked = map[idx];
+      const btns = ['Đ','S'].map(v=>{
+        let cls = '';
+        if(!exam.submitted && picked===v) cls = 'sel';
+        if(exam.submitted){
+          if(v===rightVal) cls = 'r';
+          else if(v===picked) cls = 'w';
+        }
+        return `<button class="${cls}" data-qid="${q._key}" data-idx="${idx}" data-val="${v}" ${exam.submitted?'disabled':''}>${v}</button>`;
+      }).join('');
+      const fx = exam.submitted ? `<div class="tfx"><b class="${picked===rightVal?'ok':'no'}">${picked===undefined?'Chưa trả lời':(picked===rightVal?'Đúng':'Sai')}</b> (Đáp án: ${rightVal}) — ${esc(exp)}</div>` : '';
+      return `<div class="tf"><div class="s"><b>${String.fromCharCode(97+idx)})</b>${esc(stmt)}</div><div class="ds">${btns}</div>${fx}</div>`;
+    }).join('');
+    return `<article class="q" id="q_${q._key}"><div class="qh"><b>Câu ${exam.mc.length+i+1}</b><span class="lb">Bài ${q.b}</span></div><p class="intro">${esc(q.intro)}</p>${items}</article>`;
+  }).join('');
+
+  box.innerHTML = `
+    <div class="tbar"><div class="w">
+      <div class="timer ${exam.secLeft<=300?'low':''}" id="thiTimer">${fmtTime(exam.secLeft)}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${!exam.submitted ? '<button class="btn pri" id="btnSubmit">Nộp bài</button>' : '<button class="btn em" id="btnRetry">Làm đề mới</button>'}
+        <button class="btn" id="btnExit">Thoát</button>
+      </div>
+      <div class="sheet"><span>Phiếu:</span>${sheetHtml}</div>
+    </div></div>
+    <div class="w">
+      ${scoreHtml}
+      <h2 class="part">Phần I. Trắc nghiệm (${exam.mc.length} câu)</h2>${mcHtml}
+      <h2 class="part">Phần II. Đúng / Sai (${exam.tf.length} câu)</h2>${tfHtml}
+    </div>
+  `;
+
+  box.querySelectorAll('.sheet button').forEach(b=>{
+    b.onclick = ()=> document.getElementById('q_'+b.dataset.go)?.scrollIntoView({behavior:'smooth'});
+  });
+  if(!exam.submitted){
+    box.querySelectorAll('.opt').forEach(b=>{
+      b.onclick = ()=>{
+        exam.ansMc[b.dataset.qid] = Number(b.dataset.idx);
+        renderThi();
+      };
+    });
+    box.querySelectorAll('.ds button').forEach(b=>{
+      b.onclick = ()=>{
+        if(!exam.ansTf[b.dataset.qid]) exam.ansTf[b.dataset.qid] = {};
+        exam.ansTf[b.dataset.qid][Number(b.dataset.idx)] = b.dataset.val;
+        renderThi();
+      };
+    });
+    document.getElementById('btnSubmit').onclick = submitExam;
+  }else{
+    document.getElementById('btnRetry').onclick = startExam;
+  }
+  document.getElementById('btnExit').onclick = ()=>{
+    clearInterval(timerId);
+    exam = null;
+    renderThi();
+  };
+}
+
+window.addEventListener('hashchange', renderRoute);
+if(!location.hash) location.hash = '#on-tap';
+renderRoute();
+})();
+</script>
+</body>
+</html>
